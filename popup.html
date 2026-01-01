@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance YT - Smart Music Discovery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">🎵 Resonance YT</h1>
+        <p class="subtitle">Smart Music Discovery</p>
+      </div>
+      <button class="icon-button" id="settingsBtn" title="Settings">⚙️</button>
+    </header>
+
+    <!-- Now Playing Section -->
+    <section class="section" id="nowPlayingSection">
+      <h2 class="section-title">🎧 Now Playing</h2>
+      <div class="now-playing" id="nowPlaying">
+        <div class="loading">Loading track information...</div>
+      </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="section" id="recommendationsSection">
+      <div class="section-header">
+        <h2 class="section-title">✨ Smart Recommendations</h2>
+        <div class="section-actions">
+          <button class="icon-button small" id="refreshBtn" title="Refresh">🔄</button>
+          <button class="icon-button small" id="createBtn" title="Create Recommendations">➕</button>
+        </div>
+      </div>
+      <div class="recommendations" id="recommendations">
+        <div class="empty-state">
+          <p>No recommendations yet. Play a track on YouTube Music to get started!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Section (Collapsible) -->
+    <section class="section collapsible" id="settingsSection">
+      <div class="section-header">
+        <h2 class="section-title">⚙️ Settings</h2>
+        <button class="toggle-button" id="settingsToggle">▼</button>
+      </div>
+      <div class="settings-content" id="settingsContent" style="display: none;">
+        <!-- Language Preferences -->
+        <div class="setting-group">
+          <label class="setting-label">Languages</label>
+          <div class="language-checkboxes" id="languageCheckboxes">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Discovery Ratio -->
+        <div class="setting-group">
+          <label class="setting-label">
+            Discovery Ratio
+            <span class="setting-value" id="discoveryValue">80%</span>
+          </label>
+          <input type="range" id="discoverySlider" min="0" max="100" value="80" class="slider">
+          <div class="slider-labels">
+            <span>Familiar</span>
+            <span>Novel</span>
+          </div>
+        </div>
+
+        <!-- Auto-Queue -->
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="autoQueueEnabled" class="checkbox">
+            Auto-Queue Enabled
+          </label>
+          <select id="autoQueueMode" class="select" disabled>
+            <option value="manual">Manual</option>
+            <option value="semi-auto">Semi-Auto</option>
+            <option value="full-auto">Full Auto</option>
+          </select>
+        </div>
+
+        <!-- Blacklist Duration -->
+        <div class="setting-group">
+          <label class="setting-label">
+            Blacklist Duration
+            <span class="setting-value" id="blacklistValue">7 days</span>
+          </label>
+          <input type="range" id="blacklistSlider" min="1" max="30" value="7" class="slider">
+        </div>
+
+        <!-- Save Button -->
+        <button class="button primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </section>
+
+    <!-- Status Messages -->
+    <div class="status-message" id="statusMessage"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+
